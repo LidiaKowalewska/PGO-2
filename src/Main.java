@@ -1,9 +1,9 @@
 public static void main(String[] args) {
-    Ksiazka K1 = new Ksiazka("Harry_Potter", "JK_Roling", 500, true);
+    /*Ksiazka K1 = new Ksiazka("Harry_Potter", "JK_Roling", 500, true);
     Ksiazka K2 = new Ksiazka("Bridgertonowie", "Julia_Quinn", 500, true);
     Ksiazka K3 = new Ksiazka("Rok_1984", "George Orwell", 300, true);
 
-       /* System.out.println("Ksiazki w bibliotece do wypozyczenia");
+        System.out.println("Ksiazki w bibliotece do wypozyczenia");
         K1.wypiszInfo();
         K2.wypiszInfo();
         K3.wypiszInfo();
@@ -27,7 +27,7 @@ public static void main(String[] args) {
         K2.wypiszInfo();
         K3.wypiszInfo();
 
-    */
+
 
 
     Czytelnik C1 = new Czytelnik("Lidia", "Kowalewska", 128, 4);
@@ -51,4 +51,6 @@ public static void main(String[] args) {
     System.out.println("Liczba Zwrotow");
     C1.WypiszDane();
     C2.WypiszDane();
+
+     */
 }
