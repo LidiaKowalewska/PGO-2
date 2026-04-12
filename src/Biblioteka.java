@@ -8,19 +8,23 @@ public class Biblioteka {
     }
 
     public void dodajKsiazka(Ksiazka ksiazka) {
+        int dodano = 0;
         for (int i = 0; i < this.liczbaKsiazek; i++) {
             if (this.ksiazki[i] == null) {
                 this.ksiazki[i] = ksiazka;
-                System.out.println("Dodano ksiazke numer: " + i + " " + ksiazka.getTytul());
-                return;
+                dodano++;
+                System.out.println("Dodano ksiazke " + ksiazka.getTytul());
+                break;
             }
-            System.out.println("Brak miejsca na nowa ksiazke");
         }
+        if (dodano == 0)
+            System.out.println("Brak miejsca na nowa ksiazke");
     }
 
         public void WypiszDostepneKsiazki () {
+        System.out.println("Dostepne ksiazki w bibliotece");
             for (int i = 0; i < this.liczbaKsiazek; i++) {
-                if (this.ksiazki[i] != null) {
+                if (this.ksiazki[i] != null && this.ksiazki[i].getDostepna()) {
                     this.ksiazki[i].wypiszInfo();
                 }
             }
@@ -35,6 +39,7 @@ public class Biblioteka {
                     }
                 }
             }
+            return null;
         }
 
 
@@ -44,7 +49,44 @@ public class Biblioteka {
             if (this.ksiazki[i] != null) {
                 ile = ile + 1;
             }
-            return ile;
         }
+        System.out.println("Liczba dostępnych książek: " + ile);
+        return ile;
+    }
+
+    public void wypozyczKsiazke(String tytul, Czytelnik czytelnik)
+    {
+
+        Ksiazka K;
+        K = this.znajdzKsiazkePoTytule(tytul);
+        if (K != null) {
+            if (K.getDostepna()) {
+                K.wypozycz();
+                czytelnik.zwiekszLiczbaWypozyczen();
+                System.out.println("Czytelnik: " + czytelnik.GetImie() + " wypozyczyl ksiazke: " + tytul);
+            }
+            else
+                System.out.println("Ksiazka jest juz wypozyczona");
+        }
+        else
+            System.out.println("Nie znaleziono ksiazki o Tytule " + tytul);
+    }
+
+    public  void zwrocKsiazke(String tytul, Czytelnik czytelnik)
+    {
+        Ksiazka K;
+        K = this.znajdzKsiazkePoTytule(tytul);
+        if (K != null) {
+            if (!K.getDostepna()) {
+                K.zwroc();
+                czytelnik.zmniejszLiczbeWypozyczen();
+                System.out.println("Czytelnik: " + czytelnik.GetImie() + " zwrocil ksiazke: " + tytul);
+
+            }
+           else
+               System.out.println("Ksiazka jest juz zwrocona");
+        }
+        else
+            System.out.println("Nie znaleziono ksiazki o Tytule " + tytul);
     }
 }
